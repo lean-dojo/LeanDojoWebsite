@@ -26,6 +26,15 @@
           href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
 
+    <style>
+        /* The six authors on one line wherever the screen is wide enough. */
+        @media screen and (min-width: 1024px) {
+            .bridge-authors { white-space: nowrap; font-size: 1rem !important; }
+        }
+        @media screen and (min-width: 1216px) {
+            .bridge-authors { font-size: 1.15rem !important; }
+        }
+    </style>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script defer src="./static/js/fontawesome.all.min.js"></script>
     <script>
@@ -104,12 +113,12 @@
 
 <section class="hero">
     <div class="hero-body">
-        <div class="container is-max-desktop">
+        <div class="container is-max-widescreen">
             <div class="columns is-centered">
                 <div class="column has-text-centered">
                     <h1 class="title is-1 publication-title">BRIDGE: Building Representations in Domain-Guided Verified Program Synthesis</h1>
 
-                    <div class="is-size-5 publication-authors">
+                    <div class="is-size-5 publication-authors bridge-authors">
                         <span class="author-block">
                             <a target="_blank" href="https://www.robertj1.com/">Robert Joseph George</a> <a href="mailto:rgeorge@caltech.edu"><i class="fas fa-envelope"></i></a><sup>1,2</sup>,</span>
                         <span class="author-block">Carson Eisenach<sup>2</sup>,</span>
@@ -192,9 +201,9 @@
             <div class="rows is-centered ">
                 <div class="row is-full-width">
                     <h2 class="title is-3"><span class="lean-infer">Abstract</span></h2>
-                    <p style="font-size: 125%">Large language models can write plausible programs, but plausible code is not the same as verified code. BRIDGE studies verifiable coding: generating code together with the formal artifacts needed to explain, constrain, and eventually prove what the code does. In Lean, this means keeping executable implementations, specifications, theorem statements, and proof attempts aligned instead of treating them as separate outputs.</p>
-                    <p style="font-size: 125%">BRIDGE decomposes this problem into three connected domains: Code, Specification, and Theorem/Proof. The method uses domain-specific reasoning and cross-artifact checks to reduce semantic drift, where code may pass tests while a specification is too weak, a theorem misses the intended claim, or a proof attempt only establishes a narrow property. The current work focuses on Lean executable correctness, specification usefulness, and theorem/proof diagnostics, while recognizing that full semantic proof completion at scale remains the long-term goal.</p>
-                    <p style="font-size: 125%">Across a 178-problem Lean benchmark and public verification benchmarks including VERINA and CLEVER, BRIDGE improves executable correctness by up to 1.5x and can reach comparable success with roughly 2x fewer Lean evaluations. Specification-guided prompting improves code generation by up to 17.5 percentage points, and functional scaffolds make it easier to generate Lean-elaborating theorem statements and completed proof attempts aligned with the implementation.</p>
+                    <p style="font-size: 125%">Large language models write plausible programs, but plausible code is not verified code. BRIDGE studies verifiable coding: generating a program together with the formal artifacts that explain, constrain and eventually prove what it does. In Lean, this means keeping four things aligned: the executable implementation, its specification, the theorem that states its correctness, and the proof attempt.</p>
+                    <p style="font-size: 125%">BRIDGE splits the problem into three connected domains, Code, Specification and Theorem/Proof, and checks each artifact against the others. The checks target semantic drift: code that passes its tests while the specification is too weak, a theorem that misses the intended claim, or a proof that only establishes a narrow property. This work measures executable correctness, the usefulness of specifications, and theorem and proof diagnostics in Lean. Complete semantic proofs at scale remain the long-term goal.</p>
+                    <p style="font-size: 125%">On a 178-problem Lean benchmark and on public verification benchmarks including VERINA and CLEVER, BRIDGE improves executable correctness by up to 1.5x over direct prompting, and reaches comparable success with roughly 2x fewer Lean evaluations. Specification-guided prompting improves code generation by up to 17.5 percentage points, and functional scaffolds make it easier to generate theorem statements that elaborate in Lean and completed proof attempts aligned with the implementation.</p>
                 </div>
             </div>
         </div>
