@@ -141,3 +141,10 @@
         font-size: 1.08rem;
     }
 }
+
+.floatlib-section .content .floatlib-table { font-size: 0.95rem; }
+.floatlib-section .content .floatlib-table td:first-child { white-space: nowrap; }
+.floatlib-section .content .floatlib-table code { white-space: nowrap; }
+@media screen and (max-width: 600px) {
+    .floatlib-section .content .floatlib-table td:first-child { white-space: normal; }
+}

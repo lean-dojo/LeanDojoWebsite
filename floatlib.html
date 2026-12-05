@@ -85,12 +85,17 @@
     <section class="section floatlib-section" aria-labelledby="overview">
         <div class="container is-max-desktop content">
             <h2 id="overview" class="title is-3">Overview</h2>
-            <p>FloatLib is a verified arbitrary-precision floating-point arithmetic library
-                in Lean. It supports IEEE binary and decimal, arbitrary-width posits, P3109,
-                small ML formats, and user-defined formats and rounding rules. Each certified
-                software backend is proved equal to its encoded specification, including
-                signed zeros and exceptional values. We built FloatLib to support verified
-                machine learning and numerical software with efficient arithmetic.</p>
+            <p>FloatLib is a Lean 4 library for the specification, execution and verification of
+                numerical arithmetic. It covers IEEE binary and decimal formats, posits, P3109, and
+                low-precision and block-scaled formats, at any binary width, and its rounding,
+                exactness and error theorems are stated for a format descriptor rather than for a
+                fixed precision. Certified implementations for compiled execution and for kernel
+                reduction are proved equal to one reference specification, signed zeros,
+                exceptional values and status flags included. On top of the arithmetic we formalized
+                elementary and special functions with correct-rounding and error guarantees for the
+                supported operations, and three tactics: <code>float_decide</code>, <code>interval</code> and
+                <code>roundoff</code>. We first built FloatLib for TorchLean, and the same library
+                now serves numerical software and computer-assisted proofs.</p>
             <figure class="floatlib-overview">
                 <picture>
                     <source media="(max-width: 600px)" srcset="images/floatlib-execution-mobile.svg">
@@ -107,42 +112,142 @@
         <div class="container is-max-desktop content">
             <h2 id="contributions" class="title is-3">Key contributions</h2>
             <ul class="floatlib-features">
-                <li><strong>Custom formats and rounding rules.</strong> Choose exponent and
-                    fraction widths, bias, and encoding policies, or define a new representation.
-                    IEEE binary and decimal, small ML formats, arbitrary-width posits, and P3109
-                    share interfaces for arithmetic and mixed-format operations.</li>
-                <li><strong>Numerical proofs connected to code.</strong> Correct rounding,
-                    half-ulp error bounds, and Sterbenz's lemma describe the arithmetic a program
-                    executes. Posits also have exact quire accumulation within capacity and
-                    real-rounding proofs for roots, powers, exponentials, and logarithms.</li>
-                <li><strong>Signed zeros, NaNs, infinities, and exception flags.</strong>
-                    The IEEE model makes their encodings and behavior explicit. Proofs about
-                    complete result words preserve distinctions that equality over the reals
-                    cannot express.</li>
-                <li><strong>Fast certified execution.</strong> The planner chooses among
-                    lookup tables, machine-word kernels, and limb algorithms. Every certified
-                    choice proves agreement with the same specification; Lean erases proof
-                    terms during compilation.</li>
+                <li><strong>A general framework for numerical arithmetic.</strong> IEEE binary and
+                    decimal arithmetic, posits, P3109, and low-precision and block-scaled
+                    representations share extensible format interfaces. The binary rounding,
+                    exactness and error theorems take the format descriptor as a parameter, so they
+                    hold for every precision and storage type at once.</li>
+                <li><strong>Numerical computation in Lean&rsquo;s kernel.</strong> Certified
+                    computational rewrites, exact dyadic and rational arithmetic, and packed integer
+                    computations let the kernel check numerical proofs without trusting compiled
+                    code. The <code>float_decide</code> optimizations are about 44&ndash;88&times;
+                    faster than direct kernel reduction, and across 22 completed comparisons FloatLib
+                    is a median 24&times; faster than Flocq under Coq&rsquo;s
+                    <code>vm_compute</code>.</li>
+                <li><strong>Numerical certification and program analysis.</strong>
+                    <code>interval</code> combines certified enclosures, affine arithmetic and
+                    constraint refutation. <code>roundoff</code> derives forward, backward and
+                    stochastic error theorems directly from executable Lean programs, keeping format
+                    parameters and loop lengths symbolic.</li>
+                <li><strong>Certified, efficient implementations.</strong> A refinement-based planner
+                    selects table, word and limb algorithms for the workload, and verified integer
+                    optimizations cut the cost of arithmetic without changing any encoded result.
+                    Compiled binary32 and binary64 arithmetic has a median runtime comparable to
+                    MPFR.</li>
+                <li><strong>Functions, complex arithmetic and posits.</strong> Elementary functions
+                    come with correct-rounding theorems, and special functions, including the error,
+                    gamma, beta and Bessel functions, with certified enclosures and error bounds.
+                    Complex arithmetic has componentwise and normwise guarantees, and posits have
+                    comparison-based rounding and exact quire accumulation within capacity.</li>
+                <li><strong>Signed zeros, NaNs, infinities and exception flags.</strong> The IEEE
+                    model makes their encodings and behavior explicit. Proofs about complete result
+                    words keep distinctions that equality over the reals cannot express.</li>
             </ul>
+        </div>
+    </section>
+
+    <section class="section floatlib-section" aria-labelledby="design">
+        <div class="container is-max-desktop content">
+            <h2 id="design" class="title is-3">Design</h2>
+            <p>FloatLib keeps the representation of numerical values, the specification of each
+                operation and its executable implementations apart. For a format <i>F</i>, a certified
+                implementation <i>B<sub>F</sub></i> of an operation with reference specification
+                <i>S<sub>F</sub></i> satisfies <i>B<sub>F</sub></i>(<i>a</i>) =
+                <i>S<sub>F</sub></i>(<i>a</i>) for every input <i>a</i>, where equality covers the
+                encoded result and, where they apply, the status flags.</p>
+            <figure class="floatlib-overview">
+                <img src="images/floatlib-paper-architecture.svg" width="910" height="360"
+                     alt="Four layers, from bottom to top: numerics, kernels, formats and execution. Each layer pairs its definitions with the proofs and certificates that connect them, and each layer uses the one below it.">
+                <figcaption>The four functional layers of FloatLib. Definitions (blue) are paired
+                    with their proofs and certificates (yellow). Horizontal arrows are refinement
+                    equations, and the vertical arrow shows how the layers depend on each other.
+                    Compiled execution erases proofs, while kernel computation uses certified
+                    rewrites.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section floatlib-section" aria-labelledby="automation">
+        <div class="container is-max-desktop content">
+            <h2 id="automation" class="title is-3">Proof automation</h2>
+            <div class="table-container">
+                <table class="table is-fullwidth floatlib-table">
+                    <thead><tr><th>Tactic</th><th>What it proves</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>float_decide</code></td><td>Closed numerical propositions,
+                            such as <code>(1.5 : Binary32) + 2.25 = 3.75</code>, decided by evaluation
+                            in the kernel.</td></tr>
+                        <tr><td><code>interval</code></td><td>Real inequalities, through certified
+                            enclosures and affine arithmetic, and the refutation of systems of
+                            constraints.</td></tr>
+                        <tr><td><code>roundoff</code></td><td>Forward, backward and stochastic error
+                            theorems for numerical programs written in Lean, with symbolic format
+                            parameters and loop lengths.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
     <section class="section floatlib-section" aria-labelledby="evaluation">
         <div class="container is-max-desktop content">
-            <h2 id="evaluation" class="title is-3">Performance</h2>
-            <p>We benchmarked six arithmetic operations from 2 to 4,096 bits. The
-                <a href="https://lean-dojo.github.io/FloatLib/#/chapter/performance">guide</a>
-                gives all timings and the separate P3109 comparison.</p>
+            <h2 id="evaluation" class="title is-3">Evaluation</h2>
+            <p>We translated independently developed benchmarks into Lean and ran the tactics on them
+                without problem-specific proof scripts. The reference arithmetic agrees with over
+                127 million Berkeley TestFloat vectors under the reference comparison rules.</p>
+            <div class="table-container">
+                <table class="table is-fullwidth floatlib-table">
+                    <thead><tr><th>Benchmark</th><th>FloatLib</th><th>Another system on the same problems</th></tr></thead>
+                    <tbody>
+                        <tr><td>QF_FP, Wintersteiger</td><td>39,994 / 39,994, kernel check 3.9&nbsp;ms (median)</td><td>cvc5 process 5.7&nbsp;ms, Z3 20.9&nbsp;ms</td></tr>
+                        <tr><td>DynaCertBench obligations</td><td>281 / 291 in 34.0&nbsp;min</td><td>LLM2Cert 274 / 291 in 13.6&nbsp;h</td></tr>
+                        <tr><td>DynaCertBench certificates</td><td>71 / 81</td><td>LLM2Cert 64 / 81</td></tr>
+                        <tr><td>LeanCert</td><td>341 / 357, 69&nbsp;ms (median)</td><td>LeanCert 341 / 357, 594&nbsp;ms</td></tr>
+                        <tr><td>QF_NRA, bounded</td><td>56 / 66, 5.8&nbsp;s (median)</td><td>Yices 62, cvc5 60, Z3 51, in 13&ndash;23&nbsp;ms</td></tr>
+                        <tr><td>NumFuzz</td><td>forward error theorems for 75 / 80 programs</td><td>bounds match NumFuzz on 13 of the 17 small programs and improve on 4</td></tr>
+                        <tr><td>MetiTarski</td><td>340 / 948</td><td>124 without constraint refutation</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Not everything goes our way. SMT solvers answer more of the nonlinear problems and
+                answer them much faster, because certificate search, not arithmetic, is our
+                bottleneck there. FPTaylor and Gappa also give tighter roundoff bounds on FPBench, where
+                dependency tracking and the precision of our local error rules are the limit. The paper and the
+                <a href="https://lean-dojo.github.io/FloatLib/">guide</a> give every number, its
+                protocol and the remaining cases.</p>
+        </div>
+    </section>
+
+    <section class="section floatlib-section" aria-labelledby="performance">
+        <div class="container is-max-desktop content">
+            <h2 id="performance" class="title is-3">Performance</h2>
+            <p>Inside the proof checker, a FloatLib addition takes 39 to 64&nbsp;&micro;s from 32 to
+                4,096 bits, because the kernel computes with natural numbers through its native
+                big-integer implementation and the algorithms keep those numbers short. Compiled,
+                FloatLib takes 26 to 136&nbsp;ns per binary32 or binary64 operation, against 34 to
+                64&nbsp;ns for MPFR. It is faster than MPFR in 6 of the 12 cases, with a median
+                ratio of 1.03, while Berkeley SoftFloat and the host FPU stay faster in every
+                case.</p>
             <figure class="floatlib-performance">
-                <a href="images/floatlib-performance.png" aria-label="Open the full-size arithmetic performance plot">
-                    <img src="images/floatlib-performance.png" width="3100" height="2000"
-                         alt="Six plots compare addition, subtraction, multiplication, division, square root, and fused multiply-add. Blue squares show FloatLib binary and green circles show FloatLib posit. FloatLib outperforms Universal at wide posit widths, while MPFR remains faster for binary arithmetic.">
+                <a href="images/floatlib-paper-kernel-vs-flocq.svg" aria-label="Open the full-size kernel timing plot">
+                    <img src="images/floatlib-paper-kernel-vs-flocq.svg" width="1319" height="830"
+                         alt="Five plots of time per operation against format width for addition, multiplication, division, square root and fused multiply-add. FloatLib in Lean's kernel stays near 0.1 milliseconds at every width, while Flocq in Coq grows by orders of magnitude and gives no result at the larger widths.">
                 </a>
-                <figcaption>Median nanoseconds per operation across encoded widths, with
-                    5th–95th percentile bands over nine trials on an Intel Xeon Platinum 8488C.
-                    Both axes are logarithmic; lower is faster.
-                    <a href="images/floatlib-performance.png">Full-size plot</a> ·
-                    <a href="https://lean-dojo.github.io/FloatLib/#/chapter/performance/how-we-ran-the-external-implementations">Comparison methods and Flocq wrapper details</a>.</figcaption>
+                <figcaption>Time of one floating-point operation inside the proof checker, by format
+                    width: FloatLib in Lean&rsquo;s kernel against Flocq in Coq under
+                    <code>vm_compute</code> and under <code>lazy</code>. A cross marks a width at
+                    which Coq gave no result. Both axes are logarithmic.</figcaption>
+            </figure>
+            <figure class="floatlib-performance">
+                <a href="images/floatlib-paper-compiled-relative.svg" aria-label="Open the full-size compiled timing plot">
+                    <img src="images/floatlib-paper-compiled-relative.svg" width="1188" height="486"
+                         alt="Bar chart of compiled binary32 and binary64 operations relative to MPFR. FloatLib bars sit near one, below it for several operations, and SoftFloat and the host FPU are lower still.">
+                </a>
+                <figcaption>Compiled binary32 and binary64 arithmetic: FloatLib&rsquo;s public
+                    operations, Berkeley SoftFloat and the host FPU, each divided by MPFR&rsquo;s time
+                    at the same precision (median of nine trials). Below the line is faster than
+                    MPFR. The <a href="https://lean-dojo.github.io/FloatLib/#/chapter/performance">guide</a>
+                    gives the full timings.</figcaption>
             </figure>
         </div>
     </section>
