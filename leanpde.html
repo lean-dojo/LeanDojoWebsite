@@ -23,7 +23,9 @@
     <meta name="theme-color" content="#ffffff">
     <link rel="stylesheet" href="./static/css/bulma.min.css">
     <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
     <link rel="stylesheet" href="./static/css/leanpde.css">
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
 </head>
 <body class="leanpde-page">
 <a class="leanpde-skip" href="#main">Skip to content</a>
@@ -59,20 +61,16 @@
     <section class="hero">
         <div class="hero-body">
             <div class="container is-max-desktop has-text-centered">
-                <div class="leanpde-heading">
-                    <h1 class="title is-1 publication-title">LeanPDE</h1>
+                <h1 class="title is-1 publication-title">Partial Differential Equations, Rigorous Numerics and Singularity Formation in Lean</h1>
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block"><a target="_blank" href="https://www.robertj1.com/">Robert Joseph George</a> <a href="mailto:rgeorge@caltech.edu"><i class="fas fa-envelope"></i></a><sup>1</sup>,</span>
+                    <span class="author-block">Changhe Yang<sup>1</sup>,</span>
+                    <span class="author-block">Peicong Song<sup>1</sup>,</span>
+                    <span class="author-block"><a target="_blank" href="https://www.cms.caltech.edu/people/hou">Thomas Y. Hou</a><sup>1</sup>,</span>
+                    <span class="author-block"><a target="_blank" href="http://tensorlab.cms.caltech.edu/users/anima/">Anima Anandkumar</a><sup>1</sup></span>
                 </div>
-                <p class="leanpde-subtitle">Partial differential equations, rigorous numerics and
-                    singularity formation in Lean</p>
-                <div class="is-size-5 publication-authors leanpde-author-names">
-                    <span class="author-block"><a href="https://www.robertj1.com/">Robert Joseph George</a>,</span>
-                    <span class="author-block">Changhe Yang,</span>
-                    <span class="author-block">Peicong Song,</span>
-                    <span class="author-block">Thomas Y. Hou,</span>
-                    <span class="author-block"><a href="https://www.cms.caltech.edu/people/anima">Anima Anandkumar</a></span>
-                </div>
-                <div class="publication-authors leanpde-affiliations">
-                    <span class="author-block">California Institute of Technology</span>
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block"><sup>1</sup>California Institute of Technology</span>
                 </div>
                 <div class="publication-links">
                     <span class="link-block"><a class="button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2612.04720">Paper</a></span>
@@ -88,120 +86,121 @@
     <section class="section leanpde-section" aria-labelledby="overview">
         <div class="container is-max-desktop content">
             <h2 id="overview" class="title is-3">Overview</h2>
-            <p>LeanPDE is our collection of open-source Lean 4 libraries for partial differential
-                equations: <a href="https://github.com/lean-dojo/BlowupZoo">BlowupZoo</a>,
-                <a href="https://github.com/lean-dojo/PDEAtlas">PDEAtlas</a> and
-                <a href="https://github.com/lean-dojo/SymLean">SymLean</a>. With
-                <a href="floatlib.html">FloatLib</a> and Mathlib, they put analysis and rigorous
-                numerics in one proof: the infinite-dimensional estimates are Lean theorems, and the
-                finite-dimensional inequalities are numerical certificates that Lean's kernel checks.
-                A solver or an AI agent can find the numbers, and nothing it does has to be trusted.</p>
-            <p>The first result is a complete formalization of the computer-assisted proof of Hou,
-                Wang and Yang that suitable Leray–Hopf solutions of the unforced three-dimensional
-                Navier–Stokes equations are not unique.</p>
+            <p>LeanPDE is our collection of three open-source Lean 4 libraries for partial differential
+                equations: <a href="#blowupzoo">BlowupZoo</a>, <a href="#pdeatlas">PDEAtlas</a> and
+                <a href="#symlean">SymLean</a>. With <a href="floatlib.html">FloatLib</a> and Mathlib,
+                they put analysis and rigorous numerics in one proof: the infinite-dimensional
+                estimates are Lean theorems, and the finite-dimensional inequalities are numerical
+                certificates that Lean's kernel checks. A solver or an AI agent can find the numbers,
+                and nothing it does has to be trusted. All three libraries are released under the
+                Apache 2.0 license.</p>
         </div>
     </section>
 
-    <section class="section leanpde-section" aria-labelledby="result">
+    <section class="section leanpde-section" aria-labelledby="blowupzoo">
         <div class="container is-max-desktop content">
-            <h2 id="result" class="title is-3">Leray–Hopf nonuniqueness in Lean</h2>
-            <p>Hou, Wang and Yang proved that infinitely many suitable Leray–Hopf solutions of the
-                unforced 3D Navier–Stokes equations share one compactly supported initial datum. Their
-                proof follows the self-similar program of Jia and Šverák, and a coercivity and
-                compactness framework divides it into infinite-dimensional analytic estimates and
-                finite-dimensional inequalities that rigorous computation settles.</p>
-            <p>We formalize the whole proof in Lean 4: the construction of the exact self-similar
-                profile and its unstable eigenpair, the analytic estimates, and over 117,000
-                numerical certificate checks in Lean's kernel, without trusting the compiler or the
-                runtime. The numerical proofs use exact integration identities, rigorous residual
-                estimates and certified spectral bounds. The formalization also gives three
-                modifications of the argument:</p>
+            <h2 id="blowupzoo" class="title is-3">BlowupZoo</h2>
+            <p>BlowupZoo is an open, Polymath-style collaboration to understand how singularities in
+                different differential equations are related. It compares classical and recent results
+                on blowup and nonuniqueness, to find mechanisms and proof ideas that carry from one
+                equation to another. <strong>The zoo</strong> lists results and open questions with their
+                sources, hypotheses and Lean status: its map has 945 results in ten families and 2,571
+                relations between them. <strong>The ladder</strong> has Lean proofs, from the ODE
+                u′ = uᵖ to nonuniqueness of Leray–Hopf solutions. Each formalized proof is explained
+                in words for its mathematical ideas, next to its Lean proof, and 18 of them have proof
+                graphs that open down to their declarations. Among the results Lean proves:</p>
             <ul class="leanpde-features">
-                <li>an L² remainder at infinity that, with the other profile hypotheses, replaces the
-                    pointwise decay estimate in the localization step;</li>
-                <li>an explicit divergence-free cutoff for homogeneous far fields;</li>
-                <li>a finite-rank determinant criterion for spectral instability that avoids the
-                    second fixed-point construction of an unstable eigenpair. Lean checks this
-                    route as well.</li>
+                <li><strong>Navier–Stokes nonuniqueness.</strong> One initial velocity with infinitely
+                    many Leray–Hopf solutions, without any force: Theorem 1 of Hou, Wang and Yang as the
+                    paper prints it.</li>
+                <li><strong>Navier–Stokes, Euler and Boussinesq blowup.</strong> Navier–Stokes with a
+                    force, from OpenAI's proof. Euler without a force on ℝ³, from OpenAI's proof, and
+                    on the torus, by Alpöge, Buckmaster and Coiculescu. Euler and Boussinesq with a
+                    smooth force, by Alpöge and Buckmaster. Euler and Boussinesq with a boundary, after
+                    Chen and Hou, conditional on stated numerical bounds.</li>
+                <li><strong>Elliptic systems and Hilbert's 19th problem.</strong> De Giorgi's example of
+                    a discontinuous weak solution of a linear elliptic system, in every dimension
+                    n ≥ 3.</li>
+                <li><strong>Classical examples and one-dimensional models.</strong> Burgers' equation,
+                    heat and wave equations with power sources, and one-dimensional models of the
+                    Euler equations such as the De Gregorio and Hou–Luo models.</li>
             </ul>
-            <p>Comparator checks the proved theorems against independent statement files and replays
-                every proof in Lean's kernel. You don't need AI tools, or to rerun the original
-                numerical search, to check the result: clone BlowupZoo and build it. The
-                <a href="https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Nonuniqueness/VERIFICATION.md">verification
-                summary</a> has the exact commands.</p>
-            <figure class="leanpde-overview">
-                <a href="images/leanpde-routes.png" aria-label="Open the full-size figure of the two routes">
-                    <img src="images/leanpde-routes.png" width="1404" height="825" loading="lazy"
-                         alt="Two columns of three boxes each, joined at the bottom. Left, the original construction: published data, the exact profile by a first fixed-point argument, and the exact unstable eigenpair by a second fixed-point argument. Right, the alternative construction: refined data, the exact profile by a first fixed-point argument, and the existence of an unstable eigenvalue by a finite-rank determinant criterion. Both lead to a general analytic argument, localization and nonlinear solutions, and then to nonuniqueness for the unforced equations.">
-                </a>
-                <figcaption>Figure 1. The two routes to nonuniqueness that Lean checks. On the left
-                    is the original proof of Hou, Wang and Yang: from the published data, a first
-                    fixed-point argument gives the exact profile and a second one its unstable
-                    eigenpair. On the right is our alternative, which starts from a separately
-                    computed profile and gets an unstable eigenvalue from the sign of a finite-rank
-                    determinant. Both end in the same general analytic argument.</figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <section class="section leanpde-section" aria-labelledby="projects">
-        <div class="container is-max-desktop content">
-            <h2 id="projects" class="title is-3">The three libraries</h2>
-            <p>All three are open source under the Apache 2.0 license, and each has its own
-                website.</p>
-            <div class="leanpde-projects">
-                <article class="leanpde-project">
-                    <h3>BlowupZoo</h3>
-                    <p>A zoo of finite-time blowup and nonuniqueness results for fluid equations,
-                        inspired by the Complexity Zoo. Its map has 945 results in ten families and
-                        2,571 relations between them, and 18 of its proofs have proof graphs that
-                        open down to their Lean declarations. Each formalized proof is explained in
-                        words for its mathematical ideas, next to its Lean proof. The Hou–Wang–Yang
-                        formalization lives here.</p>
-                    <div class="leanpde-project-links">
-                        <a href="https://github.com/lean-dojo/BlowupZoo">Code</a>
-                        <a href="https://lean-dojo.github.io/BlowupZoo/">Website</a>
-                    </div>
-                </article>
-                <article class="leanpde-project">
-                    <h3>PDEAtlas</h3>
-                    <p>Partial differential equations in Lean 4 and Mathlib. It follows Evans's
-                        <em>Partial Differential Equations</em> and formalizes selected results from
-                        every section of chapters 2 to 12: the four linear equations, first-order
-                        equations, Sobolev spaces, elliptic and evolution equations, the calculus of
-                        variations, Hamilton–Jacobi equations, conservation laws and nonlinear waves.
-                        Beyond the book, it covers incompressible fluid mechanics.</p>
-                    <div class="leanpde-project-links">
-                        <a href="https://github.com/lean-dojo/PDEAtlas">Code</a>
-                        <a href="https://lean-dojo.github.io/PDEAtlas/">Blueprint</a>
-                    </div>
-                </article>
-                <article class="leanpde-project">
-                    <h3>SymLean</h3>
-                    <p>A computer algebra system for Lean 4: integrals, derivatives, limits, series,
-                        sums, ODEs, factoring, Gröbner bases and numerical bounds, where every answer
-                        comes with a theorem that Lean's kernel checks. Its certificate layer checks
-                        numerical certificates of any size, and the Navier–Stokes certificates are
-                        built on it.</p>
-                    <div class="leanpde-project-links">
-                        <a href="https://github.com/lean-dojo/SymLean">Code</a>
-                        <a href="https://lean-dojo.github.io/SymLean/">Website</a>
-                    </div>
-                </article>
-            </div>
-            <p class="leanpde-built-on">The floating-point and interval arithmetic comes from
-                <a href="floatlib.html">FloatLib</a>, and the mathematics underneath from Mathlib.</p>
+            <p class="leanpde-links"><a href="https://github.com/lean-dojo/BlowupZoo">Code</a> ·
+                <a href="https://lean-dojo.github.io/BlowupZoo/">Website</a> ·
+                <a href="https://lean-dojo.github.io/BlowupZoo/zoo/index.html#zoo-ns-nonuniqueness">The live map</a></p>
             <figure class="leanpde-overview">
                 <a href="https://lean-dojo.github.io/BlowupZoo/zoo/index.html#zoo-ns-nonuniqueness" aria-label="Open the live BlowupZoo map">
                     <img src="images/leanpde-map.jpg" width="1280" height="720" loading="lazy"
                          alt="The BlowupZoo map: clusters of results for ODEs, Burgers' equation, heat and wave equations, active scalars, conservation laws, one-dimensional vorticity models, Euler and Boussinesq, Navier–Stokes, nonuniqueness and elliptic systems. An orange path joins numbered rungs from 0, an ordinary differential equation, to 8, Navier–Stokes nonuniqueness, and 9, Navier–Stokes without a force.">
                 </a>
-                <figcaption>Figure 2. The BlowupZoo map: 945 results in ten families and the relations
+                <figcaption>Figure 1. The BlowupZoo map: 945 results in ten families and the relations
                     between them. The orange path climbs the blowup ladder from u′ = uᵖ at level 0
                     to Navier–Stokes nonuniqueness at level 8 and the unforced Navier–Stokes equations
-                    at level 9. <a href="https://lean-dojo.github.io/BlowupZoo/zoo/index.html#zoo-ns-nonuniqueness">Open the
-                    live map</a>.</figcaption>
+                    at level 9.</figcaption>
             </figure>
+        </div>
+    </section>
+
+    <section class="section leanpde-section" aria-labelledby="pdeatlas">
+        <div class="container is-max-desktop content">
+            <h2 id="pdeatlas" class="title is-3">PDEAtlas</h2>
+            <p>PDEAtlas is our library of partial differential equations in Lean 4 and Mathlib. It
+                follows Lawrence C. Evans's <em>Partial Differential Equations</em>, second edition,
+                and formalizes selected results from every section of chapters 2 to 12: the four
+                linear equations, first-order equations, Sobolev spaces, elliptic and evolution
+                equations, the calculus of variations, Hamilton–Jacobi equations, conservation laws and
+                nonlinear waves. Beyond the book, it covers incompressible fluid mechanics. The idea is
+                to open Evans and use the theorems of a graduate PDE course in a Lean proof, with all
+                their hypotheses in view. Two examples:</p>
+            <ul class="leanpde-features">
+                <li>Smooth functions are dense in every Sobolev space W<sup>k,p</sup>(U),
+                    1 ≤ p &lt; ∞, on every open set U. Evans §5.3.2, Theorem 2, proves it for
+                    bounded U.</li>
+                <li>Weak solutions of second-order parabolic equations exist and are unique under the
+                    assumptions of §7.1.2, Theorems 3 and 4, with the symmetry assumption
+                    a<sup>ij</sup> = a<sup>ji</sup> dropped.</li>
+            </ul>
+            <p>The Blueprint goes with the library: statements, proof ideas, worked examples and
+                figures linked to the Lean declarations. Lawrence C. Evans gave us his full support in
+                following his book.</p>
+            <p class="leanpde-links"><a href="https://github.com/lean-dojo/PDEAtlas">Code</a> ·
+                <a href="https://lean-dojo.github.io/PDEAtlas/">Blueprint</a></p>
+        </div>
+    </section>
+
+    <section class="section leanpde-section" aria-labelledby="symlean">
+        <div class="container is-max-desktop content">
+            <h2 id="symlean" class="title is-3">SymLean</h2>
+            <p>SymLean is a computer algebra system for Lean 4. It covers symbolic algebra,
+                differentiation, integration, series expansions, limits, sums, equation solving, ODEs
+                and recurrences, factoring and Gröbner bases, special functions and certified
+                numerical computation. You run a calculation interactively with <code>#cas</code>, or
+                inside a proof with the <code>cas</code> and <code>cega</code> tactics, and every
+                answer comes back as a theorem that Lean's kernel checks. The algorithms that find the
+                answers don't have to be trusted: they can be heuristic, and they can even be external
+                computer algebra systems.</p>
+<pre><code>import CAS
+#cas [factor] (2*x^3 - 3*x^2 + 1)      -- (x - 1)^2*(2*x + 1)
+#cas [derive x] (x ^ 2 * sin x)        -- x*(2*sin(x) + x*cos(x))
+#cas [integrate x] (atan x)            -- x*atan(x) - 1/2*log(1 + x^2)</code></pre>
+            <p>Its certificate layer checks numerical certificates of any size, and the Navier–Stokes
+                certificates are built on it.</p>
+            <p class="leanpde-links"><a href="https://github.com/lean-dojo/SymLean">Code</a> ·
+                <a href="https://lean-dojo.github.io/SymLean/docs/index.html">Documentation</a> ·
+                <a href="https://lean-dojo.github.io/SymLean/docs/tutorial/first-hour.html">Getting started</a></p>
+        </div>
+    </section>
+
+    <section class="section leanpde-section" aria-labelledby="result">
+        <div class="container is-max-desktop content">
+            <h2 id="result" class="title is-3">The first result</h2>
+            <p>The first result is a complete formalization of the computer-assisted proof of Hou,
+                Wang and Yang that suitable Leray–Hopf solutions of the unforced three-dimensional
+                Navier–Stokes equations are not unique, with over 117,000 numerical certificates
+                checked in Lean's kernel. The <a href="https://arxiv.org/abs/2612.04720">paper</a> has
+                the precise statements and numerical details, and the
+                <a href="https://www.robertj1.com/ai4science/numerical-mathematics-in-lean/">blog
+                post</a> explains the ideas, the numerics and how to check the proof yourself.</p>
         </div>
     </section>
 

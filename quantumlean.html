@@ -128,6 +128,14 @@
                     <div class="column has-text-centered">
                         <div class="publication-links">
                             <span class="link-block">
+                                <a target="_blank" href="https://openreview.net/forum?id=K9bHv3Y3U" class="external-link button is-normal is-rounded is-dark">
+                                <span class="icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </span>
+                                <span>Paper</span>
+                                </a>
+                            </span>
+                            <span class="link-block">
                                 <a target="_blank" href="https://github.com/lean-dojo/QuantumLean-Bench" class="external-link button is-normal is-rounded is-dark">
                                 <span class="icon">
                                     <i class="fab fa-github"></i>
@@ -152,42 +160,101 @@
 </section>
 
 <section class="section">
-    <div class="container is-max-widescreen">
-        <div class="rows">
-            <div class="rows is-centered">
-                <div class="row is-full-width">
-                    <h2 class="title is-3"><span class="lean-infer">Abstract</span></h2>
-                    <p style="font-size: 125%">QuantumLean-Bench is a unified benchmark for quantum-science reasoning across informal natural-language solutions and Lean-oriented formal representations. It contains 931 problems spanning chemistry, computing, information theory, physics, and quantum machine learning, with paired response slots for explanation and formalization.</p>
-                    <br />
-                    <div class="content" style="font-size: 125%">
-                        <ul>
-                            <li><strong>Domains:</strong> chemistry, computing, information theory, physics, and quantum machine learning.</li>
-                            <li><strong>Tasks:</strong> informal reasoning and Lean-oriented formal representation.</li>
-                            <li><strong>Goal:</strong> evaluate whether models preserve mathematical structure when moving from explanation to formalization.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+    <div class="container is-max-desktop content" style="font-size: 120%">
+        <h2 class="title is-3"><span class="lean-infer">Overview</span></h2>
+        <p>QuantumLean-Bench is a unified benchmark for quantum-science reasoning across informal
+            natural-language solutions and Lean-oriented formal representations. It contains 931
+            problems spanning chemistry, computing, information theory, physics and quantum machine
+            learning. Each problem pairs an informal response slot with a formal response slot, so we
+            can measure how much mathematical structure survives when a model moves from an
+            explanation to a formalization.</p>
+        <p>Models are strong at the first step and much weaker at the second. In the manual evaluation
+            in the repository, 96% of GPT-5.4's informal answers (896 of 931) are rated correct, and
+            36% of its formal answers (336 of 931).</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container is-max-desktop content" style="font-size: 120%">
+        <h2 class="title is-3"><span class="dvima">The problems</span></h2>
+        <p>The problems come from MIT OpenCourseWare problem sets, the QM7 molecular dataset, the
+            Qiskit Quantum Katas, and a quantum machine learning track written for this benchmark.
+            They are numerical, proof-style and algorithmic.</p>
+        <div class="table-container">
+            <table class="table is-striped is-narrow is-fullwidth">
+                <thead>
+                    <tr><th>Domain</th><th>Sources</th><th style="text-align: right">Problems</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Chemistry</td><td>MIT OpenCourseWare 5.61 (206), QM7 (100)</td><td style="text-align: right">306</td></tr>
+                    <tr><td>Quantum computing</td><td>MIT OpenCourseWare 18.435J (65) and 6.845 (55), Qiskit Quantum Katas (100)</td><td style="text-align: right">220</td></tr>
+                    <tr><td>Physics</td><td>MIT OpenCourseWare 5.73</td><td style="text-align: right">215</td></tr>
+                    <tr><td>Quantum machine learning</td><td>Written for this benchmark</td><td style="text-align: right">100</td></tr>
+                    <tr><td>Information theory</td><td>MIT OpenCourseWare MAS.865J (77) and 6.845 (9)</td><td style="text-align: right">86</td></tr>
+                    <tr><td>Cryptography</td><td>MIT OpenCourseWare 18.435J (3) and 6.5630 (1)</td><td style="text-align: right">4</td></tr>
+                    <tr><th>All</th><th></th><th style="text-align: right">931</th></tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </section>
 
 <section class="section">
-    <div class="container is-max-widescreen">
-        <div class="rows">
-            <div class="rows is-centered">
-                <div class="row is-full-width">
-                    <h2 class="title is-3"><span class="dvima">Benchmark</span></h2>
-                    <div class="content" style="font-size: 125%">
-                        <ul>
-                            <li>931 quantum-science problems with both informal and formal response fields.</li>
-                            <li>Lean scaffolds and evaluation scripts for checking generated formal artifacts.</li>
-                            <li>Coverage of linear algebra, probability, circuits, states, operators, and measurement.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="container is-max-desktop content" style="font-size: 120%">
+        <h2 class="title is-3"><span class="lean-infer">What a problem contains</span></h2>
+        <ul>
+            <li><strong>The statement</strong>, with its source and citations, and for the Qiskit
+                Katas the tests that check a circuit.</li>
+            <li><strong>An informal solution</strong> in natural language or code.</li>
+            <li><strong>A formal solution</strong>: Lean that must typecheck against Mathlib and
+                PhysLean, using the Lean scaffolds of the repository.</li>
+            <li><strong>A manual grade</strong> for each response, on a scale of 0 to 2, with the
+                issues the grader found.</li>
+        </ul>
+        <p>For example, Task 1.1 of the Qiskit Katas asks for the state flip that takes
+            α|0⟩ + β|1⟩ to α|1⟩ + β|0⟩. This formal answer by GPT-5.4 is graded 2: it abstracts away
+            the concrete circuit but keeps the behavior.</p>
+<pre><code>def stateFlip : Bool → Bool := not
+
+theorem stateFlip_zero : stateFlip false = true := by
+  rfl
+
+theorem stateFlip_one : stateFlip true = false := by
+  rfl
+
+theorem stateFlip_involutive : Function.Involutive stateFlip := by
+  intro b
+  cases b &lt;;&gt; rfl</code></pre>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container is-max-desktop content" style="font-size: 120%">
+        <h2 class="title is-3"><span class="dvima">Evaluation</span></h2>
+        <p>Every response is graded by hand: 2 if it is correct or substantially correct and useful,
+            1 if it is partially correct, incomplete or under-justified, and 0 if it is incorrect,
+            unusable or not faithful to the task. The
+            <a target="_blank" href="https://github.com/lean-dojo/QuantumLean-Bench/blob/main/QuantumLean/BenchmarkData/manual_eval_leaderboard.md">leaderboard</a>
+            gives the counts for each model and domain, informal and formal.</p>
+        <p>The repository includes the benchmark data, prompt templates, evaluation scripts and Lean
+            scaffolds. Its scripts validate the data, run informal and formal generation against any
+            OpenAI-compatible endpoint, and typecheck the generated Lean, pinned to Lean v4.24.0 with
+            Mathlib and PhysLean. The
+            <a target="_blank" href="https://github.com/lean-dojo/QuantumLean-Bench#readme">README</a>
+            shows how to run it.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container is-max-desktop content">
+        <h2 class="title is-3"><span class="lean-infer">Citation</span></h2>
+<pre><code>@inproceedings{goswami2026quantumlean,
+  title     = {QuantumLean-Bench: A Unified Benchmark for Informal and Formal Quantum Reasoning},
+  author    = {Isha Goswami and Anushka Paulchoudhury and Robert Joseph George and Anima Anandkumar},
+  booktitle = {AI4Physics Workshop at ICML 2026},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=K9bHv3Y3U}
+}</code></pre>
     </div>
 </section>
 

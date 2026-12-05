@@ -31,32 +31,6 @@
     line-height: 1.15;
 }
 
-.leanpde-page .publication-authors,
-.leanpde-page .publication-authors a {
-    color: #2b2f36 !important;
-}
-
-.leanpde-page .publication-authors a:hover {
-    color: #24567f !important;
-    text-decoration: underline;
-}
-
-.leanpde-author-names {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.15rem;
-    line-height: 1.35;
-}
-
-.leanpde-affiliations {
-    margin-top: 0.35rem;
-}
-
-.leanpde-affiliations .author-block + .author-block {
-    margin-left: 0.65rem;
-}
-
 .leanpde-credit {
     margin: 0.4rem 0 1rem;
     color: #596574;
@@ -203,4 +177,13 @@
     .leanpde-projects {
         grid-template-columns: 1fr;
     }
+}
+
+.leanpde-page .publication-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.leanpde-links {
+    font-weight: 600;
 }
