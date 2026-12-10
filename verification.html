@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Program Verification: Verified Program Synthesis and Code Verification in Lean</title>
+    <meta name="description" content="BRIDGE generates programs together with their specifications and correctness theorems in Lean. Diffusion Models for Code Verification trains one 8B model that searches for Lean proofs autoregressively, by diffusion or with self-speculative decoding.">
+    <link rel="canonical" href="https://leandojo.org/verification.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Program Verification: Verified Program Synthesis and Code Verification in Lean">
+    <meta property="og:description" content="BRIDGE and Diffusion Models for Code Verification: programs, specifications and proofs that Lean accepts.">
+    <meta property="og:url" content="https://leandojo.org/verification.html">
+    <meta property="og:image" content="https://leandojo.org/images/dcv-controller.png">
+    <meta property="og:image:width" content="1640">
+    <meta property="og:image:height" content="1044">
+    <meta property="og:image:alt" content="One 8B hybrid checkpoint with three decoders, autoregressive, diffusion and self-speculation, feeding a search that decomposes, completes and repairs proofs until Lean accepts them.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Program Verification: Verified Program Synthesis and Code Verification in Lean">
+    <meta name="twitter:description" content="BRIDGE and Diffusion Models for Code Verification: programs, specifications and proofs that Lean accepts.">
+    <meta name="twitter:image" content="https://leandojo.org/images/dcv-controller.png">
+    <meta name="twitter:image:alt" content="One 8B hybrid checkpoint with three decoders, autoregressive, diffusion and self-speculation, feeding a search that decomposes, completes and repairs proofs until Lean accepts them.">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="./static/css/verification.css">
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
+<body class="verification-page">
+<a class="verification-skip" href="#main">Skip to content</a>
+<nav class="navbar is-light" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html"><strong>LeanDojo</strong></a>
+        <button class="navbar-burger" type="button" aria-label="Open menu"
+                aria-expanded="false" aria-controls="navbarBasicExample">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </div>
+    <div id="navbarBasicExample" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">Home</a>
+            <a class="navbar-item" href="leandojo.html">LeanDojo</a>
+            <a class="navbar-item" href="leanagent.html">LeanAgent</a>
+            <a class="navbar-item" href="leancopilot.html">LeanCopilot</a>
+            <a class="navbar-item" href="leanprogress.html">LeanProgress</a>
+            <a class="navbar-item" href="leanide.html">LeanIDE</a>
+            <a class="navbar-item" href="torchlean.html">TorchLean</a>
+            <a class="navbar-item" href="floatlib.html">FloatLib</a>
+            <a class="navbar-item" href="leanpde.html">LeanPDE</a>
+            <a class="navbar-item is-active" href="verification.html" aria-current="page">Program Verification</a>
+            <a class="navbar-item" href="itpeval.html">ITPEval</a>
+            <a class="navbar-item" href="quantumlean.html">QuantumLean-Bench</a>
+        </div>
+    </div>
+</nav>
+<main id="main">
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-desktop has-text-centered">
+                <h1 class="title is-1 publication-title">Verified Program Synthesis and Code Verification in Lean</h1>
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block"><a target="_blank" href="https://www.robertj1.com/">Robert Joseph George</a> <a href="mailto:rgeorge@caltech.edu"><i class="fas fa-envelope"></i></a><sup>1,2</sup>,</span>
+                    <span class="author-block">Carson Eisenach<sup>2</sup>,</span>
+                    <span class="author-block">Samuel Tenka<sup>2</sup>,</span>
+                    <span class="author-block">Udaya Ghai<sup>2</sup>,</span>
+                    <span class="author-block">Dominique Perrault-Joncas<sup>2</sup>,</span>
+                    <span class="author-block"><a target="_blank" href="http://tensorlab.cms.caltech.edu/users/anima/">Anima Anandkumar</a><sup>1</sup>,</span>
+                    <span class="author-block">Dean Foster<sup>2</sup></span>
+                </div>
+                <div class="is-size-5 publication-authors">
+                    <span class="author-block"><sup>1</sup>California Institute of Technology;</span>
+                    <span class="author-block"><sup>2</sup>Amazon</span>
+                </div>
+                <div class="publication-links">
+                    <span class="link-block"><a class="button is-normal is-rounded is-dark" href="https://arxiv.org/abs/2511.21104">BRIDGE paper</a></span>
+                    <span class="link-block"><a class="button is-normal is-rounded is-dark" href="https://github.com/lean-dojo/BRIDGE">BRIDGE code</a></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section verification-section" aria-labelledby="overview">
+        <div class="container is-max-desktop content">
+            <h2 id="overview" class="title is-3">Overview</h2>
+            <p>Language models make programs cheap to write, but not cheap to trust. A plausible
+                program can compile, pass its tests and still do the wrong thing. Program verification
+                closes that gap with a formal specification and a proof, checked by Lean, that the
+                implementation satisfies it. This page collects our two projects on doing this with
+                language models. <a href="#bridge">BRIDGE</a> asks the model for the program together
+                with its specification and its correctness theorem, and checks each one against the
+                others. <a href="#diffusion">Diffusion Models for Code Verification</a> makes the proof
+                search itself faster, with one 8B model that writes proofs autoregressively, by
+                diffusion or with self-speculative decoding.</p>
+        </div>
+    </section>
+
+    <section class="section verification-section" aria-labelledby="bridge">
+        <div class="container is-max-desktop content">
+            <h2 id="bridge" class="title is-3">BRIDGE</h2>
+            <p>BRIDGE studies verifiable coding: generating a program together with the formal
+                artifacts that explain, constrain and eventually prove what it does. In Lean, this
+                means keeping four things aligned: the executable implementation, its specification,
+                the theorem that states its correctness, and the proof attempt. BRIDGE splits the
+                problem into three connected domains, <strong>code</strong>,
+                <strong>specification</strong> and <strong>theorem/proof</strong>, and checks each
+                artifact against the others. The checks target semantic drift: code that passes its
+                tests while the specification is too weak, a theorem that misses the intended claim,
+                or a proof that only establishes a narrow property. Among the results:</p>
+            <ul class="verification-features">
+                <li><strong>Better code.</strong> Up to 1.5× higher executable correctness in Lean on
+                    the 178-problem BRIDGE suite than direct prompting, and comparable pass@k success
+                    with roughly 2× fewer Lean evaluations.</li>
+                <li><strong>Specifications that help.</strong> Specification-guided prompting improves
+                    code generation by up to 17.5 percentage points, and produces formal constraints
+                    with semantic bite.</li>
+                <li><strong>Beyond our suite.</strong> The gains carry over to public verification
+                    settings, including VERINA, CLEVER and a solver-backed DafnyBench pilot.</li>
+                <li><strong>Theorems and proofs.</strong> Functional scaffolds give more theorem
+                    statements that elaborate in Lean, and more completed proof attempts under fixed
+                    prover budgets.</li>
+            </ul>
+            <p class="verification-links"><a href="https://arxiv.org/abs/2511.21104">Paper</a> ·
+                <a href="https://openreview.net/forum?id=vn8d5m64Cm">OpenReview</a> ·
+                <a href="https://github.com/lean-dojo/BRIDGE">Code and data</a></p>
+            <figure class="verification-overview">
+                <img src="images/bridge-pipeline.png" width="904" height="458" loading="lazy"
+                     alt="Four panels, left to right, for the Minimum Key Pushes problem: the problem statement with the code-domain prompt and a Lean function to complete; functional reasoning that assigns letters to the cheapest key positions, with the Lean solution; specification reasoning that emits Lean preconditions and contracts; and theorem reasoning that proposes Lean theorem statements about the cost of each key slot.">
+                <figcaption>Figure 1. BRIDGE on one problem, Minimum Key Pushes: (a) the problem
+                    statement, (b) functional reasoning and the Lean solution, (c) specification
+                    reasoning and (d) theorem reasoning.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="section verification-section" aria-labelledby="diffusion">
+        <div class="container is-max-desktop content">
+            <h2 id="diffusion" class="title is-3">Diffusion Models for Code Verification</h2>
+            <p>Finding a proof is an expensive search over decompositions, completions and repairs,
+                and within a fixed time budget, a faster decoder lets more candidates reach the
+                verifier. We trained one 8B hybrid model on 600,000 verifier-filtered decomposition,
+                completion and repair transitions, and the same weights run in three ways:
+                <strong>autoregressively</strong>, as <strong>masked diffusion</strong>, or with
+                <strong>self-speculative decoding</strong>, where diffusion drafts a block and the
+                autoregressive path checks it. To our knowledge, it is the first diffusion language
+                model trained for end-to-end code verification in Lean. When local repair stalls five
+                times, <strong>global refinement</strong> revises the connected proof block, and Lean
+                checks it again. Among the results:</p>
+            <ul class="verification-features">
+                <li><strong>More tasks verified.</strong> At pass@32, self-speculation with global
+                    refinement verifies 59.3% of VERINA and 49.1% of CLEVER, against 52.4% and 34.8%
+                    for Goedel-Code-Prover under the same search limits: up to 1.4× as many tasks.</li>
+                <li><strong>Faster at the same accuracy.</strong> In a controlled 8B audit on MiniF2F,
+                    self-speculation matches autoregressive accuracy while generating 4.8× faster, with
+                    5.1× fewer neural evaluations. Native diffusion has a stronger speed–accuracy
+                    trade-off.</li>
+                <li><strong>Reinforcement learning.</strong> Combining autoregressive GRPO with
+                    diffusion TraceRL, ten RLVR updates take autoregressive pass@1 on CLEVER from 39 to
+                    47 of 161 tasks.</li>
+            </ul>
+            <figure class="verification-overview">
+                <img src="images/dcv-controller.png" width="1640" height="1044" loading="lazy"
+                     alt="One 8B hybrid checkpoint with shared embeddings, transformer and vocabulary head feeds three decoders: autoregressive, one token per step; diffusion, a parallel masked block; and self-speculation, a drafted block followed by a causal prefix check. Their outputs go to a search that decomposes, completes and locally repairs the proof, replays it in Lean, and either reaches a verified proof with no holes or, after five stalls, hands the connected proof block to global repair before rechecking it.">
+                <figcaption>Figure 2. One model, three decoders, two repair scopes. Autoregressive
+                    decoding generates one token at a time, diffusion fills a masked block, and
+                    self-speculation drafts a block and checks it with the autoregressive path. After
+                    five local attempts without progress, global refinement revises related proof
+                    bodies together.</figcaption>
+            </figure>
+            <p>Tasks verified at pass@32, with three hours per trajectory. A → B means decomposition
+                with A and completion with B.</p>
+            <div class="table-container">
+                <table class="table is-fullwidth verification-table">
+                    <thead><tr><th>System</th><th class="num">VERINA, 189 tasks</th><th class="num">CLEVER, 161 tasks</th></tr></thead>
+                    <tbody>
+                        <tr><td>Goedel-Code-Prover</td><td class="num">52.4%</td><td class="num">34.8%</td></tr>
+                        <tr><td>Ours, autoregressive, global refinement</td><td class="num">56.0%</td><td class="num">41.0%</td></tr>
+                        <tr><td>Ours, autoregressive → self-speculation</td><td class="num">57.7%</td><td class="num">47.8%</td></tr>
+                        <tr><td>Ours, self-speculation, global refinement</td><td class="num"><strong>59.3%</strong></td><td class="num"><strong>49.1%</strong></td></tr>
+                        <tr><td>GPT-5.6 Sol, with tools, one trajectory</td><td class="num">91.0%</td><td class="num">88.2%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Not everything goes our way. GPT-5.6 Sol, with tools and a single three-hour
+                trajectory, verifies 91.0% of VERINA and 88.2% of CLEVER, far ahead of every 8B system
+                here. The RLVR gains also vary across decoders: after the ten updates,
+                self-speculation with blocks of 32 tokens, and diffusion on VERINA, verify three to five
+                fewer tasks than before.</p>
+        </div>
+    </section>
+
+    <section class="section verification-section" aria-labelledby="hope">
+        <div class="container is-max-desktop content">
+            <h2 id="hope" class="title is-3">What we hope for</h2>
+            <p>As checking gets cheaper, generation speed at inference time matters more, and we
+                hope these results encourage the community to build verification models that are
+                faster as well as more accurate. For BRIDGE, complete semantic proofs at scale remain
+                the long-term goal: a program, a specification that says what it should do, and a
+                proof that the two agree.</p>
+            <p>If you try BRIDGE on your own problems, the code and data are on
+                <a href="https://github.com/lean-dojo/BRIDGE">GitHub</a>, and we'd be happy to hear
+                how it goes :)</p>
+        </div>
+    </section>
+
+    <section class="section verification-section" aria-labelledby="papers">
+        <div class="container is-max-desktop content">
+            <h2 id="papers" class="title is-3">Papers</h2>
+            <p>Robert Joseph George, Carson Eisenach, Udaya Ghai, Dominique Perrault-Joncas, Anima
+                Anandkumar and Dean Foster.
+                <a href="https://arxiv.org/abs/2511.21104"><em>BRIDGE: Building Representations in
+                Domain-Guided Verified Program Synthesis</em></a>. ICML 2026 AI4Math Workshop.
+                arXiv:2511.21104.</p>
+<pre><code>@misc{george2025bridge,
+  title         = {BRIDGE: Building Representations in Domain-Guided Verified Program Synthesis},
+  author        = {Robert Joseph George and Carson Eisenach and Udaya Ghai and Dominique Perrault-Joncas and Anima Anandkumar and Dean Foster},
+  year          = {2025},
+  eprint        = {2511.21104},
+  archivePrefix = {arXiv}
+}</code></pre>
+            <p>Robert Joseph George, Carson Eisenach, Samuel Tenka, Udaya Ghai, Anima Anandkumar and
+                Dean Foster. <em>Diffusion Models for Code Verification</em>. NeurIPS 2026 Workshop
+                on Verifiable Code Generation (VeriCodeGen).</p>
+<pre><code>@inproceedings{george2026diffusion,
+  title     = {Diffusion Models for Code Verification},
+  author    = {Robert Joseph George and Carson Eisenach and Samuel Tenka and Udaya Ghai and Anima Anandkumar and Dean Foster},
+  booktitle = {NeurIPS 2026 Workshop on Verifiable Code Generation (VeriCodeGen)},
+  year      = {2026}
+}</code></pre>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container content has-text-centered">
+        <p>Part of <a href="index.html">LeanDojo</a>.
+            Website template borrowed from <a href="https://vimalabs.github.io/">VIMA</a>.</p>
+    </div>
+</footer>
+<script>
+    const menuButton = document.querySelector('.navbar-burger');
+    const menu = document.getElementById(menuButton.getAttribute('aria-controls'));
+    function setMenu(open) {
+        menuButton.classList.toggle('is-active', open);
+        menu.classList.toggle('is-active', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    menuButton.addEventListener('click', () => {
+        setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            menuButton.focus();
+        }
+    });
+</script>
+</body>
+</html>

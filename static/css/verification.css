@@ -1,0 +1,197 @@
+.verification-page {
+    color: #2b2f36;
+}
+
+.verification-page .navbar-burger {
+    border: 0;
+    background: transparent;
+}
+
+.verification-page .hero-body {
+    padding-bottom: 1.5rem;
+}
+
+.verification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 0.7rem;
+}
+
+.verification-heading img {
+    flex: 0 0 auto;
+    width: 112px;
+    height: auto;
+}
+
+.verification-heading .publication-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.verification-credit {
+    margin: 0.4rem 0 1rem;
+    color: #596574;
+    font-size: 0.9rem;
+}
+
+.verification-section {
+    padding-top: 1.8rem;
+    padding-bottom: 1.8rem;
+}
+
+.verification-section .content {
+    font-size: 1.2rem;
+    line-height: 1.65;
+}
+
+.verification-section .content h2 {
+    margin-bottom: 1rem;
+}
+
+.verification-section .content li + li {
+    margin-top: 0.8rem;
+}
+
+.verification-section .content figure {
+    margin: 2rem 0 0;
+}
+
+.verification-overview img,
+.verification-performance img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.verification-overview figcaption,
+.verification-performance figcaption {
+    font-size: 1rem;
+    color: #596574;
+    line-height: 1.5;
+    margin-top: 0.75rem;
+}
+
+.verification-section .content .verification-performance {
+    margin-bottom: 2rem;
+}
+
+.verification-page :focus-visible {
+    outline: 3px solid #24567f;
+    outline-offset: 3px;
+}
+
+.verification-skip {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: #ffffff;
+    color: #24567f;
+}
+
+.verification-skip:focus {
+    top: 0.5rem;
+}
+
+@media screen and (max-width: 600px) {
+    .verification-heading {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .verification-heading img {
+        width: 96px;
+    }
+
+    .verification-page .hero-body {
+        padding: 2rem 1.5rem 1rem;
+    }
+
+    .verification-section .content {
+        font-size: 1.08rem;
+    }
+}
+
+.verification-subtitle {
+    margin: 0.2rem 0 1rem;
+    color: #3d4652;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 1.4;
+}
+
+.verification-heading .publication-title {
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+}
+
+.verification-projects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.verification-project {
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem 1rem;
+    background: #fbfcfd;
+    display: flex;
+    flex-direction: column;
+}
+
+.verification-section .content .verification-project h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
+}
+
+.verification-section .content .verification-project p {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 0.8rem;
+    flex: 1 1 auto;
+}
+
+.verification-project-links a {
+    margin-right: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.verification-built-on {
+    margin-top: 1.25rem;
+    font-size: 1.05rem;
+    color: #3d4652;
+}
+
+.verification-section pre {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+@media screen and (max-width: 900px) {
+    .verification-projects {
+        grid-template-columns: 1fr;
+    }
+}
+
+.verification-page .publication-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.verification-links {
+    font-weight: 600;
+}
+
+.verification-section .content .verification-table { font-size: 0.95rem; }
+.verification-section .content .verification-table td:first-child { white-space: nowrap; }
+.verification-section .content .verification-table td.num,
+.verification-section .content .verification-table th.num { text-align: right; }
+@media screen and (max-width: 600px) {
+    .verification-section .content .verification-table td:first-child { white-space: normal; }
+}
